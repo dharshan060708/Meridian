@@ -1,0 +1,107 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #FFFFFF;
+  --surface: #FFFFFF;
+  --surface-2: #F4F7F5;
+  --ink: #111B17;
+  --ink-soft: #3D4F47;
+  --muted: #7A8F85;
+  --line: #E2E8E4;
+  --primary: #1B4332;
+  --primary-dark: #081C15;
+  --primary-soft: #E8F5E9;
+  --accent: #1B4332;
+  --accent-soft: #E8F5E9;
+  --accent-dark: #081C15;
+  --urgent: #9B2226;
+  --urgent-soft: #FFEEF0;
+  
+  --r-lg: 22px;
+  --r-md: 14px;
+  --r-sm: 9px;
+  
+  --shadow: 0 16px 40px -18px rgba(27, 67, 50, 0.15);
+  --shadow-sm: 0 4px 14px -8px rgba(27, 67, 50, 0.12);
+  
+  --font-display: 'Fraunces', serif;
+  --font-body: 'Inter', sans-serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+
+  /* Legacy aliases for safety */
+  --bg-main: var(--bg);
+  --bg-elev: var(--surface);
+  --text-main: var(--ink);
+  --text-muted: var(--ink-soft);
+}
+
+.dark {
+  --bg: #0C1512;
+  --surface: #13221C;
+  --surface-2: #1B2F27;
+  --ink: #EFF6F2;
+  --ink-soft: #A3B8B0;
+  --muted: #62776E;
+  --line: #223C32;
+  --primary: #3C7F6D;
+  --primary-dark: #2C5E50;
+  --primary-soft: rgba(37, 89, 75, 0.2);
+  --accent: #3C7F6D;
+  --accent-soft: rgba(37, 89, 75, 0.2);
+  --accent-dark: #E8F5E9;
+  --urgent: #E67D5E;
+  --urgent-soft: rgba(189, 90, 60, 0.15);
+
+  /* Legacy aliases for safety */
+  --bg-main: var(--bg);
+  --bg-elev: var(--surface);
+  --text-main: var(--ink);
+  --text-muted: var(--ink-soft);
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  height: 100dvh;
+  -webkit-text-size-adjust: 100%;
+  overscroll-behavior-y: none;
+}
+
+body {
+  background: var(--bg-main);
+  color: var(--text-main);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(27, 67, 50, 0.2) transparent;
+  -webkit-tap-highlight-color: transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: rgba(27, 67, 50, 0.15);
+  border-radius: 999px;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.panel-surface {
+  background: var(--bg-elev);
+  backdrop-filter: blur(12px);
+}

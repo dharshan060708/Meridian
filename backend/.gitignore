@@ -1,0 +1,14 @@
+.env
+.env.*
+*.env
+__pycache__/
+*.py[cod]
+*$py.class
+chatbot.db
+*.db
+*.sqlite3
+embeddings/
+app/embeddings/
+.pytest_cache/
+.coverage
+htmlcov/

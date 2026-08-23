@@ -1,0 +1,26 @@
+{
+  "name": "ai-healthcare-chatbot-master",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Enterprise AI Healthcare Assistant with FastAPI, Next.js 14, RAG, and Clinical Triage",
+  "scripts": {
+    "dev": "npm run dev --prefix frontend",
+    "build": "npm run build --prefix frontend",
+    "start": "npm run start --prefix frontend",
+    "lint": "npm run lint --prefix frontend",
+    "test:frontend": "npm test --prefix frontend -- --watchAll=false",
+    "test:backend": "pytest tests/",
+    "test": "npm run test:frontend && npm run test:backend"
+  },
+  "keywords": [
+    "healthcare",
+    "ai",
+    "fastapi",
+    "nextjs",
+    "rag",
+    "triage",
+    "chatbot"
+  ],
+  "author": "",
+  "license": "MIT"
+}
