@@ -4,8 +4,6 @@
 
 > **Enterprise-Grade AI Healthcare Assistant with Retrieval-Augmented Generation**
 
-**Founded by**: _Arvind Sisodiya_
-
 [![FastAPI](https://img.shields.io/badge/FastAPI-0.104-009688?style=flat-square&logo=fastapi)](https://fastapi.tiangolo.com/)
 [![Next.js](https://img.shields.io/badge/Next.js-14.0-000000?style=flat-square&logo=next.js)](https://nextjs.org/)
 [![Python](https://img.shields.io/badge/Python-3.12-3776AB?style=flat-square&logo=python)](https://python.org/)
