@@ -1,255 +1,63 @@
-# 🏥 AI Healthcare Platform
+# 🩺 Meridian — Clinical AI Healthcare Assistant
 
-<div align="center">
+An enterprise-grade, privacy-first AI healthcare platform combining **Retrieval-Augmented Generation (RAG)**, **clinical symptom triage**, **medical safety guardrails**, and **secure account-scoped session persistence**.
 
-> **Enterprise-Grade AI Healthcare Assistant with Retrieval-Augmented Generation**
-
-[![FastAPI](https://img.shields.io/badge/FastAPI-0.104-009688?style=flat-square&logo=fastapi)](https://fastapi.tiangolo.com/)
-[![Next.js](https://img.shields.io/badge/Next.js-14.0-000000?style=flat-square&logo=next.js)](https://nextjs.org/)
-[![Python](https://img.shields.io/badge/Python-3.12-3776AB?style=flat-square&logo=python)](https://python.org/)
-[![TypeScript](https://img.shields.io/badge/TypeScript-5.9-3178C6?style=flat-square&logo=typescript)](https://www.typescriptlang.org/)
-[![Docker](https://img.shields.io/badge/Docker-Ready-2496ED?style=flat-square&logo=docker)](https://docker.com/)
-[![License](https://img.shields.io/badge/License-MIT-green?style=flat-square)](LICENSE)
-
-[📖 Documentation](#documentation) • [🚀 Quick Start](#quick-start) • [🏗️ Architecture](#architecture) • [✨ Features](#features) • [🛣️ Roadmap](#roadmap)
-
-</div>
+Built with **FastAPI**, **Next.js 14 (App Router)**, **ChromaDB**, **LangChain**, and **Tailwind CSS**.
 
 ---
 
-## 🎯 Overview
+## 🌟 Key Highlights
 
-**AI Healthcare Platform** is a production-ready, enterprise-grade healthcare AI system that combines:
-
-- 🤖 **Intelligent RAG** – Retrieval-Augmented Generation with semantic search, hybrid reranking, and clinical citations
-- ⚕️ **Medical Intelligence** – Symptom extraction, triage risk scoring, specialist recommendations
-- 🔒 **Enterprise Security** – Prompt injection guards, rate limiting, input validation
-- 📊 **Observability** – Structured logging, request tracing, latency tracking
-- 🌍 **Multilingual** – Automatic language detection for English, Hindi, Spanish, French
-
-**Medical Disclaimer**: This system provides educational information only and is **not** a substitute for professional medical advice, diagnosis, or treatment.
-
----
-
-## 🚀 Quick Start
-
-### Development Setup (3 minutes)
-
-```bash
-# Clone and install
-git clone https://github.com/arvindsis11/Ai-Healthcare-Chatbot.git
-cd Ai-Healthcare-Chatbot
-
-# Configure environment
-cp .env.example .env
-# Edit .env — set OPENAI_API_KEY for OpenAI, or configure a local LLM
-# (LM Studio / Ollama) — see docs/SETUP.md for details
-
-# Start backend
-./setup.sh
-./run_backend.sh        # Terminal 1: http://localhost:8000
-
-# Start frontend (new terminal)
-./run_frontend.sh       # Terminal 2: http://localhost:3000
-```
-
-### Full Stack with Docker (1 command)
-
-```bash
-docker compose up --build
-```
-
-All services available at:
-- 🌐 **Frontend**: http://localhost:3000
-- 🔌 **API**: http://localhost:8000
-- 📚 **API Docs**: http://localhost:8000/docs
-- 📊 **Admin Dashboard**: http://localhost:3000/admin
-
----
-
-## ✨ Features
-
-### 💬 Intelligent Chat
-- **Symptom Analysis** – Automatic symptom extraction with keyword + ML-assisted detection
-- **Risk Triage** – Real-time risk scoring (low 🟢 | medium 🟡 | high 🔴)
-- **Source Citations** – Every response includes clinical sources and evidence excerpts
-- **Conversation History** – Anonymous session persistence and easy restoration
-
-### 🔐 Security & Safety
-- **Prompt Injection Guard** – Blocks jailbreak and unsafe input patterns
-- **Rate Limiting** – Per-IP request throttling (configurable)
-- **Input Validation** – Pydantic-powered request validation
-- **Medical Disclaimers** – Automatic safety notices on all responses
-
-### ⚡ Performance & Scalability
-- **Smart Caching** – Redis + in-memory TTL cache for frequent queries  
-- **Hybrid Retrieval** – Vector similarity + lexical reranking for best results
-- **Document Chunking** – 120-word windows with 50% overlap for precise context
-- **Session Abstraction** – Ready for PostgreSQL with current in-memory fallback
-
-### 🛠️ Enterprise Features
-- **Structured Logging** – JSON logs with request IDs and latency tracking
-- **Admin Dashboard** – Analytics, symptom trends, user activity
-- **Multilingual Support** – Language detection with translation scaffolding
-- **API-First Design** – Clean REST endpoints for health, chat, analysis, sessions
-- **Docker Ready** – Full containerization with nginx reverse proxy
+- **Clinical Triage & Risk Stratification**: Automated symptom extraction, severity scoring (1–10), and risk categorization (*Low, Medium, High, Emergency*) with physician specialty recommendations.
+- **Hybrid RAG Retrieval Engine**: Semantic vector embeddings paired with keyword search to ground responses in verified medical literature with source citations.
+- **Medical Safety & Prompt Guard**: Real-time prompt injection detection, emergency red-flag triggers, and non-prescriptive cautious phrasing.
+- **Secure Authentication & Account History**: JWT auth with `httpOnly` cookies, bcrypt password hashing, rate-limited auth endpoints, single-use password reset links, and user-isolated conversation databases.
+- **Real-Time Token Streaming**: Server-Sent Events (SSE) for sub-second, ChatGPT-style token-by-token streaming with typing animations.
+- **Symptom Wizard & Report Generation**: Interactive step-by-step diagnostic questionnaire and downloadable clinical summary reports.
+- **Multi-Language Support**: Automatic language detection and translation across multiple global languages.
 
 ---
 
 ## 🏗️ Architecture
 
-```mermaid
-graph TB
-    User["👤 User"] -->|Chat Input| FE["🌐 Next.js Frontend"]
-    FE -->|HTTP/REST| API["⚡ FastAPI API"]
-    API -->|Validate| Guard["🔐 Prompt Guard"]
-    API -->|Detect| Lang["🌍 Language Detection"]
-    API -->|Extract| Symp["⚕️ Symptom Extraction"]
-    API -->|Assess| Triage["📊 Triage Service"]
-    API -->|Check| Cache["⚡ Redis Cache"]
-    API -->|Retrieve| RAG["🔍 RAG Pipeline"]
-    RAG -->|Search| VDB["📚 ChromaDB"]
-    RAG -->|Rerank| Hybrid["🔄 Hybrid Retrieval"]
-    RAG -->|Generate| LLM["🤖 OpenAI LLM"]
-    API -->|Persist| Session["💾 Session Store"]
-    API -->|Response| FE
-    FE -->|Display| User
 ```
-
-**Layered Architecture**:
-- **API Layer** – Routing, validation, orchestration
-- **Service Layer** – Chat, RAG, medical intelligence, caching
-- **Repository Layer** – Vector DB, session persistence
-- **AI Layer** – Prompt guards, translation, medical analysis
-- **Middleware** – Request IDs, latency tracking, security headers
-
----
-
-## 📊 Key Capabilities
-
-| Feature | Details |
-|---------|---------|
-| **RAG Pipeline** | Semantic search + lexical reranking + chunk-based citations |
-| **Triage System** | Rule-based risk detection (low/medium/high with severity scores) |
-| **Specialist Routing** | Automatic doctor type recommendations based on symptoms |
-| **Session Management** | Anonymous chat history with optional PostgreSQL backing |
-| **Caching** | Redis-first architecture with intelligent fallback |
-| **Logging** | Structured JSON logs with request IDs and latency metrics |
-| **Rate Limiting** | Per-IP throttling with configurable request windows |
-| **Multilingual** | Language detection + translation scaffolding |
-
----
-
-## 🛣️ Roadmap
-
-### ✅ Phase 1 – AI Healthcare Assistant _(Current)_
-- [x] Safe conversational healthcare guidance
-- [x] RAG with clinical citations
-- [x] Triage risk assessment
-- [x] Enterprise infrastructure
-
-### 📋 Phase 2 – AI Healthcare API Platform
-- [ ] Multi-tenant API management
-- [ ] OAuth2/JWT authentication
-- [ ] Usage analytics & billing
-
-### 🏥 Phase 3 – AI Telemedicine Platform
-- [ ] Doctor network integration
-- [ ] Appointment scheduling
-- [ ] Longitudinal patient context
-
-### 🔬 Phase 4 – AI Clinical Decision Support
-- [ ] Knowledge graph retrieval
-- [ ] Evidence-based care pathways
-- [ ] Clinician audit trails
-
----
-
-## 📖 Documentation
-
-| Document | Purpose |
-|----------|---------|
-| [**PROJECT_STATE.md**](docs/PROJECT_STATE.md) | Readiness assessment, tech debt, component overview |
-| [**ARCHITECTURE.md**](docs/ARCHITECTURE.md) | Layered design, request flow, observability |
-| [**SETUP.md**](docs/SETUP.md) | Development & Docker deployment guides |
-| [**API.md**](docs/API.md) | REST endpoints with request/response examples |
-| [**RAG_PIPELINE.md**](docs/RAG_PIPELINE.md) | Retrieval strategy, safety measures |
-| [**SECURITY.md**](docs/SECURITY.md) | Security controls & recommendations |
-| [**DEPLOYMENT.md**](docs/DEPLOYMENT.md) | Production deployment & CI/CD |
-| [**PRODUCT_ROADMAP.md**](docs/PRODUCT_ROADMAP.md) | 4-phase product evolution |
-| [**KNOWLEDGE_GRAPH.md**](docs/KNOWLEDGE_GRAPH.md) | Future knowledge graph design |
-| [**ENTERPRISE_UPGRADE_SUMMARY.md**](docs/ENTERPRISE_UPGRADE_SUMMARY.md) | Complete upgrade details |
-| [**EXECUTION_CHECKLIST.md**](docs/EXECUTION_CHECKLIST.md) | All 18 implementation steps |
-
----
-
-## 🧪 Testing & Validation
-
-```bash
-# Frontend
-cd frontend
-npm run lint      # ESLint checks
-npm run build     # Production build
-npm run test      # Jest unit tests
-
-# Backend (requires dependencies)
-pip install -r backend/requirements.txt
-pytest tests/
-
-# Full stack
-docker compose up --build
-```
-
-### Test Status
-- ✅ Frontend Build: Passing
-- ✅ Frontend Lint: Passing  
-- ✅ Frontend Tests: Passing
-- ✅ Backend Compile: Passing
-- ✅ Docker Compose: Valid
-
----
-
-## 🌟 Key Endpoints
-
-```
-GET  /api/v1/health               # Health check with features
-POST /api/v1/chat                 # Main chat endpoint
-POST /api/v1/analyze-symptoms     # Focused symptom analysis
-GET  /api/v1/sessions/{id}        # Chat history retrieval
-```
-
-### Example Request
-```bash
-curl -X POST http://localhost:8000/api/v1/chat \
-  -H "Content-Type: application/json" \
-  -d '{
-    "message": "I have fever and headache",
-    "symptoms": ["fever", "headache"]
-  }'
-```
-
-### Example Response
-```json
-{
-  "response": "Based on your symptoms...",
-  "conversation_id": "abc-123",
-  "symptom_analysis": {
-    "symptoms": ["fever", "headache"],
-    "severity_score": 5,
-    "risk_level": "medium",
-    "possible_conditions": ["General symptom cluster..."],
-    "urgency_recommendation": "See doctor within 24-72 hours"
-  },
-  "recommended_specialist": "General Physician",
-  "citations": [
-    {
-      "id": "fever.yml#chunk-1",
-      "source": "fever.yml",
-      "excerpt": "Fever is a common symptom..."
-    }
-  ],
-  "sources": ["fever.yml"]
-}
+                                  ┌────────────────────────┐
+                                  │      Client Web UI     │
+                                  │ Next.js 14 App Router  │
+                                  │ (Tailwind + Framer UI) │
+                                  └───────────┬────────────┘
+                                              │
+                                              │ HTTP / SSE Stream
+                                              ▼
+                                  ┌────────────────────────┐
+                                  │    FastAPI Gateway     │
+                                  │ Security & Rate Limits │
+                                  └───────────┬────────────┘
+                                              │
+                    ┌─────────────────────────┼─────────────────────────┐
+                    │                         │                         │
+                    ▼                         ▼                         ▼
+         ┌───────────────────┐     ┌───────────────────┐     ┌───────────────────┐
+         │ Clinical Triage   │     │ Hybrid RAG Engine │     │  Safety Guard     │
+         │ - Symptom Parser  │     │ - Vector DB       │     │ - Prompt Defense  │
+         │ - Risk Assessment │     │ - Keyword Search  │     │ - Red Flag Alerts │
+         │ - Doctor Matcher  │     │ - Citation Graph  │     │ - Disclaimers     │
+         └──────────┬────────┘     └─────────┬─────────┘     └─────────┬─────────┘
+                    │                         │                         │
+                    └─────────────────────────┼─────────────────────────┘
+                                              │
+                                              ▼
+                                  ┌────────────────────────┐
+                                  │ LLM Synthesis Service  │
+                                  │ OpenAI / Gemini / Local│
+                                  │ (Offline Smart Fallback│
+                                  └───────────┬────────────┘
+                                              │
+                                              ▼
+                                  ┌────────────────────────┐
+                                  │ Persistence Layer      │
+                                  │ SQLite / PostgreSQL DB │
+                                  └────────────────────────┘
 ```
 
 ---
@@ -257,117 +65,173 @@ curl -X POST http://localhost:8000/api/v1/chat \
 ## 📁 Project Structure
 
 ```
-📦 Ai-Healthcare-Chatbot
-├── 🔧 backend/
+Ai-Healthcare-Chatbot-master/
+├── backend/
 │   ├── app/
-│   │   ├── api/              # FastAPI routes
-│   │   ├── services/         # Business logic
-│   │   ├── repositories/     # Data access
-│   │   ├── rag/              # RAG pipeline
-│   │   ├── ai/               # Prompt guards, translation
-│   │   ├── middleware/       # Security, tracing
-│   │   ├── models/           # Pydantic schemas
-│   │   └── core/             # Settings, logging, DI
-│   ├── Dockerfile
-│   └── requirements.txt
-├── 🎨 frontend/
+│   │   ├── api/              # REST & SSE streaming endpoints (/chat, /auth, /admin)
+│   │   ├── auth/             # JWT security, password hashing, user service
+│   │   ├── core/             # Pydantic settings & dependency injection
+│   │   ├── models/           # SQLAlchemy database tables & Pydantic schemas
+│   │   ├── nlp/              # Symptom extraction & entity matching
+│   │   ├── repositories/     # Database session & message persistence
+│   │   ├── safety/           # Medical disclaimer & prompt injection guards
+│   │   ├── services/         # LLM, RAG vector DB, email & recommendation services
+│   │   └── triage/           # Clinical triage engine & emergency rule validator
+│   ├── Dockerfile            # Container configuration for backend deployment
+│   └── requirements.txt      # Python dependencies
+│
+├── frontend/
 │   ├── src/
-│   │   ├── app/              # Routes
-│   │   ├── features/
-│   │   │   ├── chat/         # Chat workspace
-│   │   │   └── analytics/    # Admin dashboard
-│   │   ├── components/       # Shared UI
-│   │   ├── services/         # API clients
-│   │   └── styles/           # Tailwind CSS
-│   ├── Dockerfile
-│   └── package.json
-├── 🐳 docker-compose.yml    # Full stack orchestration
-├── 📚 docs/                 # Enterprise documentation
-├── ✅ tests/                # Test suites
-└── 📖 README.md             # This file
+│   │   ├── app/              # Next.js 14 routes (/, /auth/login, /auth/register, /auth/reset-password)
+│   │   ├── components/       # Reusable UI elements (InputBar, MessageBubble, Modals)
+│   │   ├── contexts/         # ThemeContext (Dark/Light mode)
+│   │   ├── features/chat/    # ChatWorkspace, ChatHistorySidebar, SymptomWizard
+│   │   └── services/         # Frontend API client & authentication service
+│   ├── package.json          # Frontend npm dependencies
+│   ├── tailwind.config.ts    # Custom medical green/slate styling
+│   └── next.config.js        # API proxy rewrites & security headers
+│
+├── data/                     # Medical knowledge base datasets
+├── docs/                     # Documentation (SETUP.md, DEPLOYMENT.md)
+├── scripts/                  # Data ingestion & testing scripts
+├── tests/                    # Automated Pytest suite (61 tests)
+│
+├── .env.example              # Environment variables template
+├── .gitignore                # Git ignore rules for databases, secrets, and caches
+├── .vercelignore             # Frontend build optimization exclusions
+├── vercel.json               # Vercel deployment configuration
+├── docker-compose.yml        # Multi-service local & production container config
+├── package.json              # Repository-level npm scripts
+└── pytest.ini                # Pytest discovery configuration
 ```
 
 ---
 
-## 💡 Enterprise Readiness
+## 🚀 Quick Start
 
-**Readiness Score: 72/100**
+### 1. Prerequisites
 
-| Category | Score | Details |
-|----------|-------|---------|
-| Architecture | 82/100 | Modular layered design ✅ |
-| Safety | 74/100 | Prompt guards, disclaimers ✅ |
-| Observability | 70/100 | Structured logging & tracing ✅ |
-| Scalability | 75/100 | Caching, abstraction layers ✅ |
-| Testing | 58/100 | Core tests passing, expandable |
-| Operations | 73/100 | Docker & CI/CD ready ✅ |
+- **Python**: 3.10 or higher
+- **Node.js**: 18.x or 20.x
+- **npm** or **yarn**
 
 ---
 
-## 🔐 Security Features
-
-- ✅ **JWT Authentication & httpOnly Cookies** – Production-ready JWT authentication with bcrypt password hashing
-- ✅ **Single-Use Password Reset Flow** – Cryptographically signed, time-limited reset tokens with email notifications
-- ✅ **Account-Scoped Database History** – Chat history and symptom sessions persisted securely per user account
-- ✅ **Dedicated Auth Rate Limiting** – 10 req/min rate limiting on `/login`, `/forgot-password`, and `/reset-password`
-- ✅ **Prompt Injection Protection** – Pattern-based guard against adversarial input
-- ✅ **Rate Limiting & Security Middleware** – Per-IP request throttling and secure security headers
-- ✅ **Input Validation** – Pydantic schemas on all endpoints
-- ✅ **Medical Disclaimers & Red-Flag Warnings** – Automatic safety notices and emergency triage alerts
-
----
-
-## 🚀 Deployment
-
-See [📖 docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) for detailed instructions on:
-- **Vercel**: Deploying the Next.js frontend with global edge distribution.
-- **Render / Railway / Docker**: Deploying the FastAPI backend with ChromaDB vector search.
-- **GitHub**: Initializing and pushing the clean codebase.
-
----
-
-## 🤝 Contributing
-
-We welcome contributions! Please read our [Contributing Guide](docs/CONTRIBUTING.md) and
-[Code of Conduct](CODE_OF_CONDUCT.md) before getting started.
-
-To contribute:
-
-1. Fork the repository
-2. Create a feature branch (`git checkout -b feature/amazing-feature`)
-3. Commit changes (`git commit -m 'Add amazing feature'`)
-4. Push branch (`git push origin feature/amazing-feature`)
-5. Open Pull Request
-
-Looking for something to work on? Check the [open issues](https://github.com/arvindsis11/Ai-Healthcare-Chatbot/issues)
-or the full list of proposed improvements in [GITHUB_ISSUES.md](GITHUB_ISSUES.md).
-
----
-
-## 📜 License
-
-This project is licensed under the MIT License – see [LICENSE](LICENSE) file for details.
-
----
-
-## 👨‍💼 About Author
-
-**Arvind Sisodiya** – Healthcare AI Architect & Full-Stack Engineer
-
-Passionate about building enterprise-grade AI systems that make healthcare accessible and safe.
-
----
-
-<div align="center">
-
-### 🚀 Ready to Get Started?
+### 2. Backend Setup
 
 ```bash
-docker compose up --build
+# 1. Create and activate a Python virtual environment
+python -m venv venv
+# On Windows (PowerShell):
+.\venv\Scripts\Activate.ps1
+# On Linux/macOS:
+source venv/bin/activate
+
+# 2. Install backend dependencies
+pip install -r backend/requirements.txt
+
+# 3. Create your local environment file
+cp .env.example .env
+
+# 4. (Optional) Configure an LLM key in .env:
+# OPENAI_API_KEY=sk-...  (or leave blank to use the built-in clinical fallback engine)
+
+# 5. Start the FastAPI server
+uvicorn backend.app.main:app --host 127.0.0.1 --port 8000 --reload
 ```
 
-**Questions?** Check the [📖 documentation](docs/) or open an issue!
+The backend will be live at:
+- **API Server**: `http://127.0.0.1:8000`
+- **Interactive OpenAPI Docs**: `http://127.0.0.1:8000/docs`
+- **Health Check**: `http://127.0.0.1:8000/ready`
 
-**Built with ❤️ for healthcare professionals and patients worldwide**
+---
 
-</div>
+### 3. Frontend Setup
+
+In a new terminal window:
+
+```bash
+# 1. Navigate to the frontend directory
+cd frontend
+
+# 2. Install dependencies
+npm install
+
+# 3. Start the Next.js development server
+npm run dev
+```
+
+The web application will be accessible at:
+- **Web App**: `http://localhost:3000`
+
+---
+
+## 🧪 Testing Suite
+
+The codebase comes with comprehensive automated test coverage for both backend services and frontend components.
+
+### Run All Tests
+
+```bash
+# Run backend test suite (61 tests)
+pytest tests/
+
+# Run frontend test suite (29 tests)
+npm test --prefix frontend -- --watchAll=false
+```
+
+### Coverage Scope
+
+| Component | Test File | Description |
+| :--- | :--- | :--- |
+| **Security & Auth** | `tests/test_security_and_scalability.py` | JWT verification, rate limiting, password reset tokens, profile updates |
+| **Clinical RAG & Triage** | `tests/test_backend.py` | Symptom extraction, emergency detection, vector retrieval |
+| **LLM Provider & Failover** | `tests/test_llm_provider.py` | Circuit breaker, fallback response engine, LiteLLM integrations |
+| **Health Reporting** | `tests/test_health_report.py` | Structured health data extraction & PDF report generation |
+| **Frontend Workspace** | `frontend/src/features/chat/components/ChatWorkspace.test.tsx` | Auth hydration, workspace rendering, dark mode, sidebars |
+
+---
+
+## ☁️ Deployment Guide
+
+### Frontend on Vercel
+1. Import this repository into [Vercel](https://vercel.com).
+2. `vercel.json` is pre-configured to target the `frontend/` directory.
+3. In Vercel Project Settings, add the Environment Variable:
+   - `BACKEND_URL`: `https://your-backend-api.onrender.com`
+4. Click **Deploy**.
+
+### Backend on Render / Railway / Docker
+1. Create a new **Web Service** pointing to your repository.
+2. Select **Docker** environment using `backend/Dockerfile`.
+3. Set the required environment variables:
+   - `SECRET_KEY`: A strong 32-byte secret (`openssl rand -hex 32`)
+   - `ALLOWED_ORIGINS`: `["https://your-app.vercel.app","http://localhost:3000"]`
+   - `FRONTEND_URL`: `https://your-app.vercel.app`
+4. Set the Health Check Path to `/ready`.
+
+For detailed step-by-step deployment instructions, see [📖 docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
+
+---
+
+## 🔒 Security & Privacy
+
+- **Data Isolation**: Conversation sessions are strictly scoped to the authenticated user ID and never shared across accounts.
+- **httpOnly Cookies**: JWT access tokens are stored in secure, `httpOnly`, `SameSite=Lax` cookies to mitigate XSS risks.
+- **Anti-Enumeration**: Authentication endpoints return uniform responses to prevent user account enumeration.
+- **Rate Limiting**: Brute-force protection on `/login`, `/forgot-password`, and `/reset-password` (10 requests/minute).
+
+---
+
+## ⚖️ Medical Disclaimer
+
+> **IMPORTANT**: Meridian is an artificial intelligence assistant designed strictly for **informational and educational purposes**. It is **not** a licensed medical device and does **not** provide definitive clinical diagnoses, prescribe medications, or replace professional medical consultations.
+>
+> If you or someone around you is experiencing severe symptoms (e.g., crushing chest pain, difficulty breathing, sudden weakness, or high fever with stiff neck), please **call 911 / 112 / 999 or go to the nearest emergency medical facility immediately**.
+
+---
+
+## 📄 License
+
+This project is open-source software licensed under the [MIT License](LICENSE).
